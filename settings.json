@@ -1,0 +1,35 @@
+{
+  "poll_minutes": 30,
+  "max_age_days": 14,
+  "games": {
+    "ananta": {
+      "name": "ANANTA",
+      "telegram_channel": "",
+      "auto_publish_sources": [],
+      "trusted_link_hosts": ["www.anantagame.com", "www.youtube.com", "youtu.be", "store.steampowered.com", "steamcommunity.com"],
+      "sources": [
+        {
+          "id": "ananta-site",
+          "type": "news_html",
+          "url": "https://www.anantagame.com/news/",
+          "link_class": "news-item",
+          "title_class": "news-title",
+          "description_class": "news-desc",
+          "label": "ANANTA rasmiy sayti"
+        },
+        {
+          "id": "ananta-youtube",
+          "type": "feed",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCseZPfAfZtmZwQfqwcklMXA",
+          "label": "ANANTA rasmiy YouTube"
+        },
+        {
+          "id": "ananta-steam",
+          "type": "steam",
+          "app_id": 4814120,
+          "label": "ANANTA Steam"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ANANTA UZ · Tahririyat</title>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/studio.css">
+  <script src="/assets/studio.js" defer></script>
+</head>
+<body>
+  <section class="login-shell" id="login-shell" hidden aria-labelledby="login-title">
+    <form class="login-box" id="login-form">
+      <div class="brand"><span class="mark" aria-hidden="true">A</span><strong>ANANTA UZ</strong></div>
+      <h1 id="login-title">Tahririyatga kirish</h1>
+      <label for="password">Parol</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" maxlength="500" required>
+      <button class="button main-action" type="submit">Kirish</button>
+      <p class="feedback" id="login-feedback" role="status"></p>
+      <a class="quiet-link" href="/">Ochiq sayt <span aria-hidden="true">↗</span></a>
+    </form>
+  </section>
+  <p id="startup" class="startup" role="status">Panel ochilmoqda…</p>
+  <div class="workspace" id="workspace" hidden>
+    <aside class="rail">
+      <a class="brand" href="/admin"><span class="mark" aria-hidden="true">A</span><strong>ANANTA UZ<span>Tahririyat</span></strong></a>
+      <nav aria-label="Tahririyat menyusi">
+        <button type="button" class="rail-link selected" id="queue-nav"><span aria-hidden="true">▤</span> Yangiliklar</button>
+        <button type="button" class="rail-link" id="digest"><span aria-hidden="true">▧</span> Hafta yakuni</button>
+        <a href="/" class="rail-link" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Ochiq sayt</a>
+      </nav>
+      <button class="rail-link sign-out" type="button" id="logout"><span aria-hidden="true">←</span> Chiqish</button>
+    </aside>
+    <main class="desk">
+      <header class="desk-head">
+        <h1>Yangiliklar</h1>
+        <button class="button main-action" id="new-post" type="button"><span aria-hidden="true">＋</span> Qoralama yozish</button>
+      </header>
+      <section class="metrics" aria-label="Nashr holati">
+        <button type="button" data-status="pending"><span>Tasdiq kutmoqda</span><strong id="metric-pending">0</strong></button>
+        <button type="button" data-status="site"><span>Saytda</span><strong id="metric-site">0</strong></button>
+        <button type="button" data-status="posted"><span>Telegram’da</span><strong id="metric-posted">0</strong></button>
+      </section>
+      <div class="tools" aria-label="Qoralamalarni filtrlash">
+        <label><span>Qidirish</span><input id="search" type="search" placeholder="Sarlavha yoki matn"></label>
+        <label><span>O‘yin</span><select id="games"><option value="">Barcha o‘yinlar</option></select></label>
+        <label><span>Holat</span><select id="status">
+          <option value="">Barcha holatlar</option>
+          <option value="pending">Tasdiq kutmoqda</option>
+          <option value="queued">Navbatda</option>
+          <option value="posted">Telegram’da</option>
+          <option value="site">Saytda</option>
+          <option value="skipped">O‘tkazilgan</option>
+          <option value="uncertain">Tekshirish kerak</option>
+          <option value="ready">Avtomatik nashrga tayyor</option>
+          <option value="sending">Yuborilmoqda</option>
+        </select></label>
+        <button class="button subtle" id="refresh" type="button">Yangilash</button>
+      </div>
+      <section class="items" aria-labelledby="items-title">
+        <div class="items-head"><h2 id="items-title">Qoralamalar va nashrlar</h2><span id="results"></span></div>
+        <div id="rows"></div>
+      </section>
+      <p class="feedback" id="desk-feedback" role="status"></p>
+    </main>
+  </div>
+
+  <dialog id="post-dialog" aria-labelledby="post-title">
+    <div class="dialog-head"><h2 id="post-title">Qoralama</h2><button class="close" type="button" data-close="post-dialog" aria-label="Yopish">×</button></div>
+    <div class="dialog-body">
+      <p class="row-status" id="post-status"></p>
+      <label for="draft">Post matni</label>
+      <textarea id="draft" rows="9" maxlength="1600"></textarea>
+      <div id="source-links" class="sources"></div>
+      <p class="feedback" id="post-feedback" role="status"></p>
+      <div class="actions">
+        <button class="button main-action" id="save" type="button">Saqlash</button>
+        <button class="button subtle" id="site" type="button">Saytga chiqarish</button>
+        <button class="button subtle" id="hide" type="button">Saytdan yashirish</button>
+        <button class="button subtle" id="telegram" type="button">Telegram’ga yuborish</button>
+        <button class="button subtle" id="formats" type="button">Media matnlari</button>
+        <button class="button subtle muted-action" id="skip" type="button">O‘tkazish</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="create-dialog" aria-labelledby="create-title">
+    <div class="dialog-head"><h2 id="create-title">Qoralama yozish</h2><button class="close" type="button" data-close="create-dialog" aria-label="Yopish">×</button></div>
+    <form id="create-form" class="dialog-body">
+      <label for="new-game">O‘yin</label><select id="new-game" name="game" required></select>
+      <label for="new-title">Sarlavha</label><input id="new-title" name="title" maxlength="140" required>
+      <label for="new-body">Matn</label><textarea id="new-body" name="body" rows="5" maxlength="1400" required></textarea>
+      <label for="new-url">Manba havolasi</label><input id="new-url" name="url" type="url" maxlength="450" placeholder="https://" required>
+      <p class="feedback" id="create-feedback" role="status"></p>
+      <button class="button main-action" type="submit">Qoralamani saqlash</button>
+    </form>
+  </dialog>
+  <dialog id="output-dialog" aria-labelledby="output-title">
+    <div class="dialog-head"><h2 id="output-title">Matn</h2><button class="close" type="button" data-close="output-dialog" aria-label="Yopish">×</button></div>
+    <div class="dialog-body">
+      <textarea id="output" rows="13" readonly aria-label="Nusxalash mumkin bo‘lgan matn"></textarea>
+      <p class="feedback" id="copy-feedback" role="status"></p>
+      <button class="button main-action" id="copy" type="button">Nusxalash</button>
+    </div>
+  </dialog>
+</body>
+</html>
